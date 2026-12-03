@@ -55,14 +55,25 @@
                     </div>
 
                     <!-- UPI Details Section -->
-                    <div id="upi-section" style="margin-top: 1rem; padding: 1rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
-                        <h4>Pay via UPI</h4>
-                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--color-text-light);">Scan QR code or use UPI ID: <strong id="checkout-display-upi">nirotyay@ybl</strong> (Payee: <strong>MOU MUKHERJEE</strong>)</p>
-                        <div style="text-align: center; margin: 1rem 0;">
-                            <img id="upi-qr" src="images/upi_qr.png" alt="UPI QR Code - MOU MUKHERJEE" style="border-radius: 8px; border: 1px solid #ccc; max-width: 200px; height: auto; display: inline-block;" />
+                    <div id="upi-section" class="upi-payment-box">
+                        <h4 class="upi-title">Pay via UPI</h4>
+
+                        <div class="upi-detail-row">
+                            <span class="upi-detail-label">UPI ID</span>
+                            <strong class="upi-detail-value" id="checkout-display-upi">nirotyay@ybl</strong>
                         </div>
-                        <label for="upi-transaction-id" style="display: block; margin-top: 0.5rem;">Enter UPI Transaction / UTR ID</label>
-                        <input id="upi-transaction-id" name="transactionId" type="text" placeholder="12-digit UTR / Ref No." required />
+                        <div class="upi-detail-row">
+                            <span class="upi-detail-label">Payee Name</span>
+                            <strong class="upi-detail-value">MOU MUKHERJEE</strong>
+                        </div>
+
+                        <div class="upi-qr-wrap">
+                            <img src="images/upi_qr.png" alt="UPI QR Code - MOU MUKHERJEE" class="upi-qr-img" />
+                            <p class="upi-qr-hint">Scan with any UPI app — Google Pay, PhonePe, Paytm</p>
+                        </div>
+
+                        <label for="upi-transaction-id" class="upi-tx-label">Enter UPI Transaction / UTR ID after payment</label>
+                        <input id="upi-transaction-id" name="transactionId" type="text" placeholder="12-digit UTR / Reference No." required />
                     </div>
 
                     <button id="submit-order-button" type="submit" class="button button-primary">Place Order</button>
@@ -74,14 +85,14 @@
                     <h2>Order summary</h2>
                     <div id="checkout-items"></div>
                     <div class="summary-details">
-                        <div class="summary-row" id="cod-fee-row" style="display: none; justify-content: space-between; margin-bottom: 0.5rem; color: var(--color-text-light);">
+                        <div class="summary-row" id="cod-fee-row" style="display: none;">
                             <span>Convenience Fee (COD)</span>
-                            <strong>₹30.00</strong>
+                            <strong>&#8377;30.00</strong>
                         </div>
                     </div>
                     <div class="summary-total">
                         <span>Total</span>
-                        <strong>₹<span id="checkout-total">0.00</span></strong>
+                        <strong>&#8377;<span id="checkout-total">0.00</span></strong>
                     </div>
                 </div>
             </div>

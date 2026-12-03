@@ -725,7 +725,8 @@ button, input, select, textarea {
     background: rgba(15, 23, 42, 0.75);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    display: flex;
+    display: none !important;
+    visibility: hidden !important;
     align-items: center;
     justify-content: center;
     z-index: 10000;
@@ -736,12 +737,17 @@ button, input, select, textarea {
 }
 
 .popup-overlay.active {
+    display: flex !important;
+    visibility: visible !important;
     opacity: 1;
     pointer-events: auto;
 }
 
 .popup-overlay.fade-out {
+    display: none !important;
+    visibility: hidden !important;
     opacity: 0;
+    pointer-events: none;
 }
 
 .popup-card {
@@ -1029,7 +1035,7 @@ button, input, select, textarea {
 /* Breakpoint 576px & Below: Smart Phones (Android & iOS) */
 @media (max-width: 576px) {
     .site-header {
-        padding: 10px 12px !important;
+        padding: 10px 14px !important;
         gap: 8px !important;
     }
     .brand-logo {
@@ -1038,10 +1044,10 @@ button, input, select, textarea {
         font-size: 0.85rem !important;
     }
     .site-branding h1 {
-        font-size: 1rem !important;
+        font-size: 1.05rem !important;
     }
     .site-branding p {
-        font-size: 0.7rem !important;
+        font-size: 0.72rem !important;
     }
     .nav-link {
         padding: 5px 8px !important;
@@ -1185,10 +1191,6 @@ button, input, select, textarea {
         grid-template-columns: 1fr !important;
     }
 }
-
-/* ============================================================
-   MISSING & REPAIRED STYLES — COMPREHENSIVE PATCH
-   ============================================================ */
 
 /* Site Footer */
 .site-footer {
@@ -1950,5 +1952,463 @@ button, input, select, textarea {
     }
     .summary-total {
         font-size: 1rem !important;
+    }
+}
+
+/* ==========================================================================
+   Admin Panel Advanced Enhancements & Multi-Tab Styles
+   ========================================================================== */
+
+.admin-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.admin-tabs .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.admin-tabs .logout-btn {
+    margin-left: auto;
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+.admin-tabs .logout-btn:hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.status-processing {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-shipped {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.status-completed {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-cancelled {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Button Variants */
+.button-whatsapp {
+    background: #25d366 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.button-whatsapp:hover {
+    background: #1ebc59 !important;
+    color: #ffffff !important;
+}
+
+.button-print {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.button-print:hover {
+    background: #0369a1 !important;
+    color: #ffffff !important;
+}
+
+/* Filter / Search bars in Admin */
+.admin-filter-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    background: #1e293b;
+    padding: 14px 18px;
+    border-radius: var(--radius-lg);
+    border: 1px solid #334155;
+}
+
+.admin-filter-bar input,
+.admin-filter-bar select {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    color: #f8fafc;
+    font-size: 0.9rem;
+}
+
+.admin-filter-bar input:focus,
+.admin-filter-bar select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.admin-filter-bar input[type="text"],
+.admin-filter-bar input[type="search"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Order Card Enhancements */
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #334155;
+}
+
+.order-card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #f8fafc;
+}
+
+.order-status-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.order-status-select {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+/* WhatsApp Connection & Messenger Panel */
+.whatsapp-panel-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+.admin-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-card h3 {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-card label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
+.admin-card input,
+.admin-card select,
+.admin-card textarea {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    color: #f8fafc;
+    font-size: 0.92rem;
+    box-sizing: border-box;
+}
+
+.admin-card input:focus,
+.admin-card select:focus,
+.admin-card textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.connection-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(37, 211, 102, 0.15);
+    color: #25d366;
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.connection-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #25d366;
+    box-shadow: 0 0 6px #25d366;
+}
+
+/* Bill Generator Panel */
+.billing-panel-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bill-table-container {
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+.bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.bill-table th {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid #334155;
+}
+
+.bill-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #334155;
+    color: #f8fafc;
+    vertical-align: middle;
+}
+
+.bill-table input,
+.bill-table select {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    color: #f8fafc;
+    font-size: 0.88rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bill-summary-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    max-width: 380px;
+    margin-left: auto;
+    box-sizing: border-box;
+}
+
+.bill-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+    color: #94a3b8;
+}
+
+.bill-summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #f8fafc;
+    border-top: 1px solid #334155;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+/* Modal Overlays (Invoice & Product Form) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.invoice-modal-card {
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: var(--radius-xl);
+    max-width: 760px;
+    width: 100%;
+    padding: 36px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.invoice-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.invoice-modal-header h2 {
+    color: #1e40af;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.invoice-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    color: #475569;
+}
+
+.invoice-meta-grid strong {
+    color: #1e293b;
+}
+
+.invoice-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.invoice-items-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    text-align: left;
+    font-size: 0.88rem;
+}
+
+.invoice-items-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.invoice-totals-table {
+    width: 320px;
+    margin-left: auto;
+    margin-top: 16px;
+    font-size: 0.92rem;
+}
+
+.invoice-totals-table td {
+    padding: 6px 10px;
+}
+
+.invoice-totals-table .total-row {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+    border-top: 2px solid #cbd5e1;
+}
+
+.invoice-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* Print Invoice Styles */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+    #invoice-modal-card, #invoice-modal-card * {
+        visibility: visible !important;
+    }
+    #invoice-modal-card {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    .no-print {
+        display: none !important;
     }
 }

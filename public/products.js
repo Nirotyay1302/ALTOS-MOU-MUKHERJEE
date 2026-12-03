@@ -132,3 +132,7 @@ const products = [
         description: "Charming nail polish in pastel baby blue."
     }
 ];
+
+if (typeof window !== 'undefined') {
+    window.products = products;
+}
