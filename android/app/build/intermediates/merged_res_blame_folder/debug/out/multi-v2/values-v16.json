@@ -4,7 +4,7 @@
             "outputFile": "com.altos.distributor.app-mergeDebugResources-39:/values-v16/values-v16.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\User\\.gradle\\caches\\transforms-3\\98acb7c09ab255c974724e1aa9345d86\\transformed\\core-1.9.0\\res\\values-v16\\values-v16.xml",
+                    "source": "C:\\Users\\User\\.gradle\\caches\\8.13\\transforms\\e3fecbbbd1c997a26d78442bb1a1eb43\\transformed\\core-1.12.0\\res\\values-v16\\values-v16.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
