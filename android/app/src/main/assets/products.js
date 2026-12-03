@@ -1,4 +1,5 @@
-const products = [
+(function() {
+const fallbackProducts = [
     {
         id: "11002",
         category: "Agri Care",
@@ -132,6 +133,7 @@ const products = [
         description: "Charming nail polish in pastel baby blue."
     }
 ];
-if (typeof window !== 'undefined') {
-    window.products = products;
+if (typeof window !== 'undefined' && (!Array.isArray(window.products) || window.products.length === 0)) {
+    window.products = fallbackProducts;
 }
+})();

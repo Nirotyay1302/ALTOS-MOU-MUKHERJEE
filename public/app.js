@@ -51,7 +51,7 @@ function getImageUrl(url) {
     return API_BASE + (url.startsWith('/') ? url : '/' + url);
 }
 
-let products = [];
+let products = Array.isArray(window.products) ? window.products : [];
 let adminOrders = [];
 
 function getCart() {
@@ -1233,9 +1233,10 @@ function closeInvoiceModal() {
 }
 
 function showAdminTab(tab, options = {}) {
+    const tabs = ["orders", "products", "whatsapp", "billing"];
+    if (!tabs.includes(tab)) tab = "orders";
     sessionStorage.setItem("altos_admin_tab", tab);
 
-    const tabs = ["orders", "products", "whatsapp", "billing"];
     tabs.forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         const panel = document.getElementById(`${t}-panel`);
@@ -1778,7 +1779,6 @@ function setAdminUIState(authenticated) {
 function bindLoginForm() {
     const loginForm = document.getElementById("admin-login-form");
     const logoutButton = document.getElementById("logout-button");
-    const quickLoginBtn = document.getElementById("quick-login-btn");
     const errorBox = document.getElementById("admin-login-error");
     if (!loginForm || !logoutButton) return;
 
@@ -1791,6 +1791,7 @@ function bindLoginForm() {
             errorBox.textContent = "";
         }
 
+        let serverRespondedAuthError = false;
         try {
             const response = await fetch(API_BASE + "/api/admin/login", {
                 method: "POST",
@@ -1804,12 +1805,17 @@ function bindLoginForm() {
                 renderAdminPage();
                 return;
             }
+            if (response.status === 401 || response.status === 403) {
+                serverRespondedAuthError = true;
+            }
         } catch (e) {
             console.warn("Backend login failed or offline, checking local credentials", e);
         }
 
-        if ((username === "NIROTYAY" && password === "NALTOS") ||
-            (username.toLowerCase() === "admin" && (password === "NALTOS" || password === "admin" || password === "admin123"))) {
+        if (!serverRespondedAuthError && (
+            (username === "NIROTYAY" && password === "NALTOS") ||
+            (username.toLowerCase() === "admin" && (password === "NALTOS" || password === "admin" || password === "admin123"))
+        )) {
             setAdminToken("demo-admin-token");
             renderAdminPage();
             return;
@@ -1831,16 +1837,13 @@ function bindLoginForm() {
         await performAdminLogin(username, password);
     });
 
-    if (quickLoginBtn) {
-        quickLoginBtn.addEventListener("click", async () => {
-            document.getElementById("admin-username").value = "NIROTYAY";
-            document.getElementById("admin-password").value = "NALTOS";
-            await performAdminLogin("NIROTYAY", "NALTOS");
-        });
-    }
-
     logoutButton.addEventListener("click", () => {
         clearAdminToken();
+        loginForm.reset();
+        if (errorBox) {
+            errorBox.classList.add("hidden");
+            errorBox.textContent = "";
+        }
         setAdminUIState(false);
     });
 }
