@@ -2134,7 +2134,7 @@ function injectWhatsAppButton() {
 }
 
 function showLandingPopup() {
-    if (sessionStorage.getItem("altos_popup_shown")) return;
+    if (localStorage.getItem("altos_popup_shown")) return;
     const overlay = document.createElement("div");
     overlay.id = "landing-popup-overlay";
     overlay.className = "popup-overlay";
@@ -2185,7 +2185,7 @@ function showLandingPopup() {
         setTimeout(() => {
             overlay.remove();
         }, 350);
-        sessionStorage.setItem("altos_popup_shown", "true");
+        localStorage.setItem("altos_popup_shown", "true");
     };
     
     overlay.querySelector(".popup-close-btn").addEventListener("click", closePopup);

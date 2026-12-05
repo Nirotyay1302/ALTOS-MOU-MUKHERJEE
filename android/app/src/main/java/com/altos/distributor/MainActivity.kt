@@ -17,8 +17,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -29,6 +29,32 @@ import java.io.File
 import java.io.FileOutputStream
 
 class MainActivity : ComponentActivity() {
+
+    var filePathCallback: ValueCallback<Array<Uri>>? = null
+
+    val filePickerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (filePathCallback != null) {
+            val uris = if (result.resultCode == RESULT_OK && result.data != null) {
+                val dataString = result.data?.dataString
+                val clipData = result.data?.clipData
+                if (clipData != null) {
+                    val list = mutableListOf<Uri>()
+                    for (i in 0 until clipData.itemCount) {
+                        list.add(clipData.getItemAt(i).uri)
+                    }
+                    list.toTypedArray()
+                } else if (dataString != null) {
+                    arrayOf(Uri.parse(dataString))
+                } else null
+            } else null
+            filePathCallback?.onReceiveValue(uris)
+            filePathCallback = null
+        } else {
+            filePathCallback?.onReceiveValue(null)
+            filePathCallback = null
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -37,7 +63,10 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier.fillMaxSize().statusBarsPadding()
                 ) {
-                    WebViewScreen("file:///android_asset/index.html")
+                    WebViewScreen(
+                        initialUrl = "https://altos-mou-mukherjee.onrender.com/",
+                        activity = this
+                    )
                 }
             }
         }
@@ -86,7 +115,7 @@ class WebAppInterface(private val context: Context) {
 }
 
 @Composable
-fun WebViewScreen(url: String) {
+fun WebViewScreen(initialUrl: String, activity: MainActivity) {
     var webView: WebView? by remember { mutableStateOf(null) }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
 
@@ -131,6 +160,18 @@ fun WebViewScreen(url: String) {
                         return false
                     }
 
+                    override fun onReceivedError(
+                        view: WebView?,
+                        request: WebResourceRequest?,
+                        error: WebResourceError?
+                    ) {
+                        super.onReceivedError(view, request, error)
+                        // If live server fails (e.g. offline), fall back to local assets
+                        if (request?.isForMainFrame == true && (view == null || !view.url.orEmpty().startsWith("file://"))) {
+                            view?.loadUrl("file:///android_asset/index.html")
+                        }
+                    }
+
                     override fun onPageFinished(view: WebView?, url: String?) {
                         super.onPageFinished(view, url)
                         try {
@@ -159,6 +200,26 @@ fun WebViewScreen(url: String) {
                 }
 
                 webChromeClient = object : WebChromeClient() {
+                    override fun onShowFileChooser(
+                        view: WebView?,
+                        filePathCallback: ValueCallback<Array<Uri>>?,
+                        fileChooserParams: FileChooserParams?
+                    ): Boolean {
+                        activity.filePathCallback?.onReceiveValue(null)
+                        activity.filePathCallback = filePathCallback
+                        try {
+                            val intent = fileChooserParams?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).apply {
+                                addCategory(Intent.CATEGORY_OPENABLE)
+                                type = "image/*"
+                            }
+                            activity.filePickerLauncher.launch(intent)
+                            return true
+                        } catch (e: Exception) {
+                            activity.filePathCallback = null
+                            return false
+                        }
+                    }
+
                     override fun onJsAlert(view: WebView?, url: String?, message: String?, result: JsResult?): Boolean {
                         return super.onJsAlert(view, url, message, result)
                     }
@@ -201,7 +262,7 @@ fun WebViewScreen(url: String) {
                     }
                 }
 
-                setDownloadListener { url, userAgent, contentDisposition, mimetype, contentLength ->
+                setDownloadListener { url, userAgent, contentDisposition, mimetype, _ ->
                     if (url.startsWith("blob:")) return@setDownloadListener
                     val request = DownloadManager.Request(Uri.parse(url))
                     request.setMimeType(mimetype)
@@ -232,7 +293,7 @@ fun WebViewScreen(url: String) {
                 settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
                 settings.textZoom = 100
 
-                loadUrl(url)
+                loadUrl(initialUrl)
                 webView = this
             }
         },

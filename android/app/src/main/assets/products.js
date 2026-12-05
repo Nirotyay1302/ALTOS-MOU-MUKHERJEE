@@ -133,6 +133,7 @@ const fallbackProducts = [
         description: "Charming nail polish in pastel baby blue."
     }
 ];
+
 if (typeof window !== 'undefined' && (!Array.isArray(window.products) || window.products.length === 0)) {
     window.products = fallbackProducts;
 }
